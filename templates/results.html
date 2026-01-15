@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Результаты поиска - 🚗 Car Market</title>
+    <style>
+        /* Стили такие же как в index.html */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .car-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .car-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="back-link">← Назад к поиску</a>
+        <h1>Найдено машин: {{ cars|length }}</h1>
+        
+        {% if cars %}
+        <div class="car-list">
+            {% for car in cars %}
+            <div class="car-item">
+                <h3>{{ car.make }} {{ car.model }}</h3>
+                <p>Год: {{ car.year }}</p>
+                <p>Цена: ${{ car.price }}</p>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p>Ничего не найдено, братан 😔</p>
+        {% endif %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOTTE AUTO GLOBAL | Купить машину онлайн</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .logo i {
+            color: #ffd700;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.3s;
+            padding: 8px 0;
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: #ffd700;
+        }
+
+        .nav-menu a.active {
+            color: #ffd700;
+            border-bottom: 2px solid #ffd700;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .support-btn {
+            background-color: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .today-sale {
+            background-color: #ffd700;
+            color: #1a237e;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        /* Hero Banner */
+        .hero-banner {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1486496572940-2bb2341fdbdf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1400&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-title {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero-subtitle {
+            font-size: 24px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .eco-badge {
+            display: inline-block;
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            font-size: 18px;
+        }
+
+        .carousel-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            align-items: center;
+        }
+
+        .carousel-btn {
+            background-color: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .carousel-btn:hover {
+            background-color: rgba(255,255,255,0.3);
+        }
+
+        .carousel-indicators {
+            display: flex;
+            gap: 10px;
+        }
+
+        .indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: rgba(255,255,255,0.5);
+        }
+
+        .indicator.active {
+            background-color: #ffd700;
+        }
+
+        /* Main Content */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 30px;
+        }
+
+        /* Filters Sidebar */
+        .filters-sidebar {
+            width: 300px;
+            flex-shrink: 0;
+        }
+
+        .filter-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .filter-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #1a237e;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .filter-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .filter-option {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #f5f5f5;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .filter-option:hover {
+            color: #1a237e;
+        }
+
+        .filter-option.active {
+            color: #1a237e;
+            font-weight: 600;
+        }
+
+        .filter-count {
+            background-color: #e8eaf6;
+            color: #1a237e;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        /* Cars Grid */
+        .cars-grid {
+            flex: 1;
+        }
+
+        .cars-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a237e;
+        }
+
+        .cars-count {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .cars-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .car-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .car-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .car-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: #ff6b6b;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .car-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 60px;
+            position: relative;
+        }
+
+        .car-image-overlay {
+            background: rgba(0,0,0,0.5);
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .car-info {
+            padding: 25px;
+        }
+
+        .car-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #1a237e;
+        }
+
+        .car-specs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .car-spec {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .car-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price-main {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a237e;
+        }
+
+        .price-discount {
+            font-size: 18px;
+            color: #999;
+            text-decoration: line-through;
+            margin-right: 10px;
+        }
+
+        .car-action {
+            background-color: #1a237e;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .car-action:hover {
+            background-color: #283593;
+        }
+
+        /* Today's Sale Section */
+        .today-sale-section {
+            margin-top: 60px;
+            margin-bottom: 40px;
+        }
+
+        .sale-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a237e;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sale-title i {
+            color: #ff6b6b;
+        }
+
+        .sale-cars {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .sale-car-card {
+            background: linear-gradient(135deg, #ffd700, #ffecb3);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        /* Weather Widget */
+        .weather-widget {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .weather-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .weather-icon {
+            font-size: 36px;
+            color: #1a237e;
+        }
+
+        .weather-text h4 {
+            color: #1a237e;
+            margin-bottom: 5px;
+        }
+
+        .weather-text p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .weather-temp {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1a237e;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #1a237e;
+            color: white;
+            padding: 40px 0;
+            margin-top: 60px;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .footer-section h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #ffd700;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-links a {
+            color: #e8eaf6;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #ffd700;
+        }
+
+        .copyright {
+            text-align: center;
+            padding: 20px;
+            background-color: #0d1538;
+            color: #b0b7d8;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .main-container {
+                flex-direction: column;
+            }
+            
+            .filters-sidebar {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            
+            .hero-title {
+                font-size: 32px;
+            }
+            
+            .hero-subtitle {
+                font-size: 18px;
+            }
+            
+            .cars-container {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-car"></i>
+                <span>Orhoncars</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="/" class="active">Купить машину</a>
+                <a href="#">Онлайн-аукцион</a>
+                <a href="#">Аукцион</a>
+                <a href="#">Служба поддержки клиентов</a>
+            </nav>
+            
+            <div class="header-actions">
+                <button class="support-btn">
+                    <i class="fas fa-headset"></i>
+                    Поддержка
+                </button>
+                <div class="today-sale">
+                    #Today'sSale
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero-banner">
+        <div class="hero-content">
+            <h1 class="hero-title">Купите <span style="color:#ffd700;">ECO-FRIENDLY</span> машину для спасения планеты</h1>
+            <p class="hero-subtitle">Эта машина экономит ваши деньги и сохраняет окружающую среду</p>
+            <div class="eco-badge">
+                <i class="fas fa-leaf"></i> ЭКОЛОГИЧНЫЙ ВЫБОР
+            </div>
+            
+            <div class="carousel-controls">
+                <button class="carousel-btn">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                
+                <div class="carousel-indicators">
+                    <div class="indicator active"></div>
+                    <div class="indicator"></div>
+                    <div class="indicator"></div>
+                    <div class="indicator"></div>
+                    <div class="indicator"></div>
+                </div>
+                
+                <button class="carousel-btn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Filters Sidebar -->
+        <aside class="filters-sidebar">
+            <!-- Марка автомобиля -->
+            <div class="filter-card">
+                <h3 class="filter-title">Марка автомобиля</h3>
+                <div class="filter-options">
+                    <a href="/?make=Mercedes-Benz" class="filter-option {% if selected_make == 'Mercedes-Benz' %}active{% endif %}">
+                        <span>Mercedes-Benz</span>
+                        <span class="filter-count">{{ stats.mercedes }}</span>
+                    </a>
+                    <a href="/?make=Hyundai" class="filter-option {% if selected_make == 'Hyundai' %}active{% endif %}">
+                        <span>Hyundai</span>
+                        <span class="filter-count">{{ stats.hyundai }}</span>
+                    </a>
+                    <a href="/?make=Kia" class="filter-option {% if selected_make == 'Kia' %}active{% endif %}">
+                        <span>Kia</span>
+                        <span class="filter-count">{{ stats.kia }}</span>
+                    </a>
+                    <a href="/?make=Chevrolet" class="filter-option {% if selected_make == 'Chevrolet' %}active{% endif %}">
+                        <span>Chevrolet(GM)</span>
+                        <span class="filter-count">{{ stats.chevrolet }}</span>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Тип транспортного средства -->
+            <div class="filter-card">
+                <h3 class="filter-title">Тип транспортного средства</h3>
+                <div class="filter-options">
+                    <a href="/?body=Sedan" class="filter-option {% if selected_body == 'Sedan' %}active{% endif %}">
+                        <span>Sedan</span>
+                        <span class="filter-count">{{ stats.sedan }}</span>
+                    </a>
+                    <a href="/?body=SUV" class="filter-option {% if selected_body == 'SUV' %}active{% endif %}">
+                        <span>SUV</span>
+                        <span class="filter-count">{{ stats.suv }}</span>
+                    </a>
+                    <a href="/?body=MiniVan" class="filter-option {% if selected_body == 'MiniVan' %}active{% endif %}">
+                        <span>MiniVan</span>
+                        <span class="filter-count">{{ stats.minivan }}</span>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Тип топлива -->
+            <div class="filter-card">
+                <h3 class="filter-title">Тип топлива</h3>
+                <div class="filter-options">
+                    <a href="/?fuel=Gasoline" class="filter-option {% if selected_fuel == 'Gasoline' %}active{% endif %}">
+                        <span>Gasoline</span>
+                        <span class="filter-count">{{ stats.gasoline }}</span>
+                    </a>
+                    <a href="/?fuel=Diesel" class="filter-option {% if selected_fuel == 'Diesel' %}active{% endif %}">
+                        <span>Diesel</span>
+                        <span class="filter-count">{{ stats.diesel }}</span>
+                    </a>
+                    <a href="/?fuel=Hybrid" class="filter-option {% if selected_fuel == 'Hybrid' %}active{% endif %}">
+                        <span>Hybrid</span>
+                        <span class="filter-count">{{ stats.hybrid }}</span>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Weather Widget -->
+            <div class="weather-widget">
+                <div class="weather-info">
+                    <div class="weather-icon">
+                        <i class="fas fa-snowflake"></i>
+                    </div>
+                    <div class="weather-text">
+                        <h4>Холодная погода</h4>
+                        <p>Сейчас</p>
+                    </div>
+                </div>
+                <div class="weather-temp">-5°C</div>
+            </div>
+        </aside>
+        
+        <!-- Cars Grid -->
+        <main class="cars-grid">
+            <div class="cars-header">
+                <h2 class="section-title">Доступные автомобили</h2>
+                <div class="cars-count">Найдено: {{ cars|length }} машин</div>
+            </div>
+            
+            <div class="cars-container">
+                {% for car in cars %}
+                <div class="car-card">
+                    {% if car.discount %}
+                    <div class="car-badge">-{{ car.discount }}%</div>
+                    {% endif %}
+                    
+                    <div class="car-image" style="background-image: url('{{ car.image_url }}');">
+                        <div class="car-image-overlay">
+                            <i class="fas fa-car"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="car-info">
+                        <h3 class="car-title">{{ car.make }} {{ car.model }}</h3>
+                        
+                        <div class="car-specs">
+                            <div class="car-spec">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span>{{ car.year }} год</span>
+                            </div>
+                            <div class="car-spec">
+                                <i class="fas fa-gas-pump"></i>
+                                <span>{{ car.fuel }}</span>
+                            </div>
+                            <div class="car-spec">
+                                <i class="fas fa-car-side"></i>
+                                <span>{{ car.body }}</span>
+                            </div>
+                            <div class="car-spec">
+                                <i class="fas fa-tachometer-alt"></i>
+                                <span>{{ car.mileage }} км</span>
+                            </div>
+                        </div>
+                        
+                        <div class="car-price">
+                            <div>
+                                {% if car.discount %}
+                                <span class="price-discount">${{ car.price }}</span>
+                                <span class="price-main">${{ (car.price * (100 - car.discount) / 100)|int }}</span>
+                                {% else %}
+                                <span class="price-main">${{ car.price }}</span>
+                                {% endif %}
+                            </div>
+                            <a href="/car/{{ car.id }}">
+                                <button class="car-action">Купить</button>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            
+            <!-- Today's Sale -->
+            <div class="today-sale-section">
+                <h3 class="sale-title">
+                    <i class="fas fa-fire"></i>
+                    #Today'sSale - Специальные предложения
+                </h3>
+                
+                <div class="sale-cars">
+                    {% for car in today_sale %}
+                    <div class="car-card sale-car-card">
+                        <div class="car-image" style="background: linear-gradient(45deg, rgba(255,107,107,0.9), rgba(255,142,142,0.9)), url('{{ car.image_url }}'); background-size: cover; background-position: center;">
+                            <i class="fas fa-fire" style="color: white; font-size: 50px;"></i>
+                        </div>
+                        
+                        <div class="car-info">
+                            <h3 class="car-title">{{ car.make }} {{ car.model }}</h3>
+                            <div class="car-specs">
+                                <div class="car-spec">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    <span>{{ car.year }} год</span>
+                                </div>
+                                <div class="car-spec">
+                                    <i class="fas fa-tag"></i>
+                                    <span style="color:#ff6b6b; font-weight:bold;">СКИДКА 15%</span>
+                                </div>
+                            </div>
+                            
+                            <div class="car-price">
+                                <div>
+                                    <span class="price-discount">${{ car.price }}</span>
+                                    <span class="price-main">${{ car.sale_price }}</span>
+                                </div>
+                                <button class="car-action" style="background-color:#ff6b6b;">Спеццена</button>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>LOTTE AUTO GLOBAL</h3>
+                <div class="footer-links">
+                    <a href="#">О компании</a>
+                    <a href="#">Контакты</a>
+                    <a href="#">Карьера</a>
+                    <a href="#">Новости</a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Покупателям</h3>
+                <div class="footer-links">
+                    <a href="#">Как купить</a>
+                    <a href="#">Доставка</a>
+                    <a href="#">Гарантия</a>
+                    <a href="#">Отзывы</a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Продавцам</h3>
+                <div class="footer-links">
+                    <a href="#">Продать авто</a>
+                    <a href="#">Аукцион</a>
+                    <a href="#">Услуги</a>
+                    <a href="#">Партнеры</a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <div class="footer-links">
+                    <a href="#"><i class="fas fa-phone"></i> +996 550 574 084</a>
+                    <a href="#"><i class="fas fa-envelope"></i> info@lotteauto.ru</a>
+                    <a href="#"><i class="fas fa-map-marker-alt"></i> Ош, ул. Кенешская, Машина базар</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            Все права защищены. Покупка и продажа автомобилей.
+        </div>
+    </footer>
+
+    <script>
+        // Анимация карточек
+        document.addEventListener('DOMContentLoaded', function() {
+            const carCards = document.querySelectorAll('.car-card');
+            carCards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.5s, transform 0.5s';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+            
+            // Карусель
+            let currentSlide = 0;
+            const indicators = document.querySelectorAll('.indicator');
+            
+            function updateCarousel() {
+                indicators.forEach((indicator, i) => {
+                    indicator.classList.toggle('active', i === currentSlide);
+                });
+            }
+            
+            // Автопереключение карусели
+            setInterval(() => {
+                currentSlide = (currentSlide + 1) % indicators.length;
+                updateCarousel();
+            }, 3000);
+            
+            // Клики по стрелкам
+            document.querySelector('.carousel-btn:first-child').addEventListener('click', () => {
+                currentSlide = (currentSlide - 1 + indicators.length) % indicators.length;
+                updateCarousel();
+            });
+            
+            document.querySelector('.carousel-btn:last-child').addEventListener('click', () => {
+                currentSlide = (currentSlide + 1) % indicators.length;
+                updateCarousel();
+            });
+        });
+    </script>
+</body>
+</html>
